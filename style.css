@@ -1,0 +1,573 @@
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #111;
+    min-height: 100vh;
+    overflow-x: hidden;
+    /* Prevent scrollbar from blur overflow */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+a {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #000;
+}
+
+/* --- Background Gradients --- */
+.gradient-bg {
+    position: absolute;
+    width: 50vw;
+    height: 50vh;
+    bottom: 0;
+    z-index: -1;
+    /* Behind content */
+    filter: blur(90px);
+    /* The key to the soft look */
+    opacity: 0.6;
+}
+
+.left-blob {
+    left: 0;
+    background: radial-gradient(circle at bottom left, #ffeaa7, #fab1a0, #fdcb6e);
+}
+
+.right-blob {
+    right: 0;
+    background: radial-gradient(circle at bottom right, #74b9ff, #81ecec, #a29bfe);
+}
+
+/* --- Navbar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    width: 100%;
+}
+
+/* Logo Construction */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.logo-icon {
+    display: grid;
+    grid-template-columns: repeat(3, 4px);
+    gap: 2px;
+}
+
+.logo-icon span {
+    width: 4px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+/* Colorful bars for logo */
+.logo-icon span:nth-child(1) {
+    background: #0984e3;
+    height: 14px;
+}
+
+.logo-icon span:nth-child(2) {
+    background: #00b894;
+    height: 10px;
+}
+
+.logo-icon span:nth-child(3) {
+    background: #fdcb6e;
+    height: 16px;
+}
+
+.logo-icon span:nth-child(4) {
+    background: #fab1a0;
+    height: 12px;
+}
+
+.logo-icon span:nth-child(5) {
+    background: #6c5ce7;
+    height: 10px;
+}
+
+.logo-icon span:nth-child(6) {
+    background: #e17055;
+    height: 14px;
+}
+
+/* Nav Links */
+.nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.arrow-icon {
+    font-size: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Nav Actions */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.lang-switch {
+    font-size: 0.9rem;
+    color: #888;
+    cursor: pointer;
+}
+
+.lang-switch .active {
+    color: #000;
+    font-weight: 600;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: #111;
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #000;
+    transform: translateY(-1px);
+}
+
+/* --- Hero Section --- */
+.hero {
+    position: relative;
+    /* This ensures absolute elements inside stay within this section */
+    overflow: hidden;
+    /* Keeps the blur from bleeding into other sections */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-bottom: 150px;
+}
+
+.hero-top-text {
+    font-size: 1.5rem;
+    color: #444;
+    margin-bottom: -10px;
+    /* Pull closer to title */
+    font-weight: 400;
+    margin-top: auto;
+}
+
+.hero-title {
+    font-size: 6rem;
+    font-weight: 500;
+    letter-spacing: -2px;
+    color: #000;
+    margin: 10px 0;
+}
+
+.hero-sub-title {
+    font-size: 1.8rem;
+    color: #111;
+    margin-top: -10px;
+}
+
+.hero-desc {
+    margin-top: 30px;
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 400px;
+}
+
+.hero-btn {
+    margin-top: 30px;
+    padding: 14px 36px;
+    font-size: 1rem;
+}
+
+/* --- Footer / Partners --- */
+.partners {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px 20px 60px 20px;
+    align-items: center;
+    opacity: 0.8;
+    margin-top: auto;
+}
+
+/* Styles to mimic logos with text/css */
+.partner-logo {
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #222;
+}
+
+.partner-logo img {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.logo-ebk .box-icon {
+    width: 14px;
+    height: 14px;
+    background: #222;
+    border-radius: 2px;
+    transform: rotate(45deg);
+}
+
+.logo-erhard {
+    font-family: serif;
+    letter-spacing: 1px;
+}
+
+.logo-erhard .circle-icon {
+    width: 16px;
+    height: 16px;
+    border: 4px solid #222;
+    border-radius: 50%;
+    border-top-color: transparent;
+}
+
+.logo-hkr {
+    font-family: monospace;
+    font-size: 1.5rem;
+    letter-spacing: -2px;
+}
+
+.logo-siteco {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 20px;
+    }
+
+    .nav-links {
+        display: none;
+        /* Hide on small screens for simplicity */
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+    }
+
+    .partners {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+}
+
+/* --- Services Grid Layout --- */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-top: 20px;
+    padding: 0 48px;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.service-card {
+    background-color: rgba(255, 255, 255, 0.4);
+    /* Glassmorphism effect */
+    backdrop-filter: blur(10px);
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+.service-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #000;
+}
+
+.service-card p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* --- Service Icons (Mimicking Logo Styles) --- */
+.service-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-blue {
+    background: #e3f2fd;
+    color: #0984e3;
+}
+
+.icon-dark {
+    background: #eeeeee;
+    color: #222;
+}
+
+.icon-black {
+    background: #111;
+    color: #fff;
+}
+
+.icon-purple {
+    background: #f3e5f5;
+    color: #6c5ce7;
+}
+
+/* Simple Shapes for Icons */
+.dot {
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.square {
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+.triangle {
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 14px solid currentColor;
+}
+
+.circle {
+    width: 14px;
+    height: 14px;
+    border: 3px solid currentColor;
+    border-radius: 50%;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .services-grid {
+        margin-top: 20px;
+        grid-template-columns: 1fr;
+        padding: 0 24px;
+    }
+}
+
+/* --- Hierarchy Labels --- */
+.product-section-label {
+    max-width: 1200px;
+    margin: 60px auto 20px auto;
+    padding: 0 48px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+/* --- Grid & Card Styles --- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 40px 40px;
+}
+
+.product-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 30px;
+    border-radius: 24px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.04);
+}
+
+.product-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.product-card p {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* --- Status Badges --- */
+.status-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.beta {
+    background: #e0e7ff;
+    color: #4f46e5;
+}
+
+.stable {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.alpha {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.ongoing-tag {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* --- Special Card Types --- */
+.active-card {
+    border: 1.5px solid #111;
+}
+
+.warning {
+    color: #b91c1c;
+    font-size: 0.75rem !important;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.abandoned {
+    opacity: 0.6;
+    filter: grayscale(0.5);
+    background: rgba(240, 240, 240, 0.3);
+}
+
+.card-footer {
+    margin-top: 20px;
+    font-size: 0.75rem;
+    color: #999;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.5);
+    /* Semi-transparent */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    color: #111;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1000;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:not(.show) {
+    transform: translateY(20px);
+}
+
+.back-to-top:hover {
+    background: #111;
+    color: #fff;
+    transform: translateY(-5px);
+}
+
+.back-to-top:hover svg path {
+    stroke: #fff
+}

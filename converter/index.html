@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolKit</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+    <style>
+        :root {
+            --bg: linear-gradient(135deg, #fce4ec 0%, #ffffff 50%, #e1f5fe 100%);
+            --glass: rgba(255, 255, 255, 0.6);
+            --accent: #000;
+            --border: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            margin-left: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+        }
+
+        .nav-links button.active {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        main {
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .tool-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tool-section.active {
+            display: block;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+            margin-bottom: 2rem;
+        }
+
+        .upload-zone {
+            border: 2px dashed #bbb;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .btn-main {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-main.secondary {
+            background: #555;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            background: #fff;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Utilities</div>
+        <div class="nav-links">
+            <button onclick="tab('image')" id="btn-image" class="active">Images</button>
+            <button onclick="tab('audio')" id="btn-audio">Audio</button>
+            <button onclick="tab('data')" id="btn-data">Data</button>
+            <button onclick="tab('util')" id="btn-util">Utilities</button>
+        </div>
+        <a href="../#services" style="margin: 0; padding: 0.6rem 1.2rem;">
+            <button class="btn-main" style="width: auto;">More Services</button>
+        </a>
+    </nav>
+
+    <main>
+        <section id="image" class="tool-section active">
+            <div class="glass-card">
+                <h2>Image Studio</h2>
+                <div class="upload-zone" onclick="document.getElementById('img-in').click()">
+                    <p>Upload Image (PNG, JPG, WEBP, AVIF, SVG)</p>
+                    <input type="file" id="img-in" hidden accept="image/*">
+                </div>
+                <div class="controls-grid">
+                    <div><canvas id="img-canvas"></canvas></div>
+                    <div>
+                        <label>Actions</label>
+                        <button class="btn-main secondary" onclick="rotateImg()">Rotate 90°</button>
+                        <button class="btn-main secondary" onclick="flipImg()">Flip Horizontal</button>
+                        <label style="margin-top:1.5rem">Format</label>
+                        <select id="img-format">
+                            <option value="image/png">PNG</option>
+                            <option value="image/jpeg">JPG</option>
+                            <option value="image/webp">WEBP</option>
+                        </select>
+                        <button class="btn-main" onclick="downloadImg()">Download</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="audio" class="tool-section">
+            <div class="glass-card">
+                <h2>Audio Toolkit</h2>
+                <div class="upload-zone" onclick="document.getElementById('audio-in').click()">
+                    <p>Upload Audio (MP3, WAV, OGG)</p>
+                    <input type="file" id="audio-in" hidden accept="audio/*">
+                </div>
+                <div id="audio-controls" style="display:none;">
+                    <canvas id="audio-wave" height="120" style="margin-top:1rem;"></canvas>
+                    <div class="controls-grid">
+                        <div><label>Trim Start (s)</label><input type="number" id="trim-start" value="0" step="0.1">
+                        </div>
+                        <div><label>Trim End (s)</label><input type="number" id="trim-end" step="0.1"></div>
+                    </div>
+                    <button class="btn-main" onclick="processAudio()">Trim & Download WAV</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="data" class="tool-section">
+            <div class="glass-card">
+                <h2>Data Converter</h2>
+                <textarea id="data-input" rows="8" placeholder="Paste JSON or CSV here..."></textarea>
+                <div class="controls-grid">
+                    <button class="btn-main" onclick="dataToExcel()">Export to Excel</button>
+                    <button class="btn-main secondary" onclick="jsonToCsv()">JSON to CSV</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="util" class="tool-section">
+            <div class="controls-grid">
+                <div class="glass-card">
+                    <h3>QR Code Generator</h3>
+                    <input type="text" id="qr-text" placeholder="URL or Text" oninput="generateQR()">
+                    <div style="text-align: center; margin-top: 1rem;"><canvas id="qr-canvas"></canvas></div>
+                </div>
+                <div class="glass-card">
+                    <h3>Base64 Converter</h3>
+                    <input type="file" id="b64-in" style="margin-bottom:1rem;">
+                    <textarea id="b64-out" rows="5" readonly placeholder="Result..."></textarea>
+                    <button class="btn-main" onclick="copyB64()">Copy Base64</button>
+                </div>
+                <div class="glass-card">
+                    <h3>Batch ZIP Creator</h3>
+                    <input type="file" id="zip-in" multiple>
+                    <button class="btn-main" onclick="createZip()" style="margin-top:1rem;">Create & Download
+                        ZIP</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- Tabs ---
+        function tab(name) {
+            document.querySelectorAll('.tool-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+            document.getElementById(name).classList.add('active');
+            document.getElementById('btn-' + name).classList.add('active');
+        }
+
+        // --- Image Logic ---
+        const imgCanvas = document.getElementById('img-canvas');
+        const imgCtx = imgCanvas.getContext('2d');
+        document.getElementById('img-in').onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (re) => {
+                const img = new Image();
+                img.onload = () => {
+                    imgCanvas.width = img.width; imgCanvas.height = img.height;
+                    imgCtx.drawImage(img, 0, 0);
+                };
+                img.src = re.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+        function rotateImg() {
+            const tmp = document.createElement('canvas');
+            tmp.width = imgCanvas.height; tmp.height = imgCanvas.width;
+            const tctx = tmp.getContext('2d');
+            tctx.translate(tmp.width / 2, tmp.height / 2);
+            tctx.rotate(Math.PI / 2);
+            tctx.drawImage(imgCanvas, -imgCanvas.width / 2, -imgCanvas.height / 2);
+            imgCanvas.width = tmp.width; imgCanvas.height = tmp.height;
+            imgCtx.drawImage(tmp, 0, 0);
+        }
+        function flipImg() {
+            imgCtx.save();
+            imgCtx.scale(-1, 1);
+            imgCtx.drawImage(imgCanvas, -imgCanvas.width, 0);
+            imgCtx.restore();
+        }
+        function downloadImg() {
+            const link = document.createElement('a');
+            link.download = 'output.png';
+            link.href = imgCanvas.toDataURL(document.getElementById('img-format').value);
+            link.click();
+        }
+
+        // --- Audio Logic ---
+        let audioBuffer = null;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        document.getElementById('audio-in').onchange = async (e) => {
+            const arrayBuffer = await e.target.files[0].arrayBuffer();
+            audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+            document.getElementById('audio-controls').style.display = 'block';
+            document.getElementById('trim-end').value = audioBuffer.duration.toFixed(2);
+            drawWaveform(audioBuffer);
+        };
+        function drawWaveform(buffer) {
+            const canvas = document.getElementById('audio-wave');
+            const ctx = canvas.getContext('2d');
+            const data = buffer.getChannelData(0);
+            const step = Math.ceil(data.length / canvas.width);
+            const amp = canvas.height / 2;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#000';
+            for (let i = 0; i < canvas.width; i++) {
+                let min = 1, max = -1;
+                for (let j = 0; j < step; j++) {
+                    const d = data[(i * step) + j];
+                    if (d < min) min = d; if (d > max) max = d;
+                }
+                ctx.fillRect(i, (1 + min) * amp, 1, Math.max(1, (max - min) * amp));
+            }
+        }
+        async function processAudio() {
+            const start = parseFloat(document.getElementById('trim-start').value);
+            const end = parseFloat(document.getElementById('trim-end').value);
+            const offline = new OfflineAudioContext(audioBuffer.numberOfChannels, (end - start) * audioBuffer.sampleRate, audioBuffer.sampleRate);
+            const src = offline.createBufferSource();
+            src.buffer = audioBuffer; src.connect(offline.destination);
+            src.start(0, start, end - start);
+            const rendered = await offline.startRendering();
+            downloadWav(rendered);
+        }
+        function downloadWav(buffer) {
+            const numOfChan = buffer.numberOfChannels, length = buffer.length * numOfChan * 2 + 44, bufferArr = new ArrayBuffer(length), view = new DataView(bufferArr);
+            let offset = 0; const writeStr = (s) => { for (let i = 0; i < s.length; i++) view.setUint8(offset++, s.charCodeAt(i)); };
+            writeStr('RIFF'); view.setUint32(offset, length - 8, true); offset += 4;
+            writeStr('WAVEfmt '); view.setUint32(offset, 16, true); offset += 4;
+            view.setUint16(offset, 1, true); offset += 2; view.setUint16(offset, numOfChan, true); offset += 2;
+            view.setUint32(offset, buffer.sampleRate, true); offset += 4;
+            view.setUint32(offset, buffer.sampleRate * 2 * numOfChan, true); offset += 4;
+            view.setUint16(offset, numOfChan * 2, true); offset += 2; view.setUint16(offset, 16, true); offset += 2;
+            writeStr('data'); view.setUint32(offset, length - offset - 4, true); offset += 4;
+            for (let i = 0; i < buffer.length; i++) {
+                for (let c = 0; c < numOfChan; c++) {
+                    let s = Math.max(-1, Math.min(1, buffer.getChannelData(c)[i]));
+                    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true); offset += 2;
+                }
+            }
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([view], { type: 'audio/wav' })); a.download = 'audio.wav'; a.click();
+        }
+
+        // --- Utilities Logic ---
+        function generateQR() {
+            new QRious({ element: document.getElementById('qr-canvas'), value: document.getElementById('qr-text').value, size: 180 });
+        }
+        document.getElementById('b64-in').onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = () => document.getElementById('b64-out').value = reader.result;
+            reader.readAsDataURL(e.target.files[0]);
+        };
+        function copyB64() {
+            const el = document.getElementById('b64-out'); el.select(); document.execCommand('copy');
+        }
+        async function createZip() {
+            const zip = new JSZip();
+            const files = document.getElementById('zip-in').files;
+            for (let f of files) zip.file(f.name, f);
+            const content = await zip.generateAsync({ type: "blob" });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(content); a.download = "archive.zip"; a.click();
+        }
+
+        // --- Data Logic ---
+        function dataToExcel() {
+            const ws = XLSX.utils.json_to_sheet(JSON.parse(document.getElementById('data-input').value));
+            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Data");
+            XLSX.writeFile(wb, "export.xlsx");
+        }
+        function jsonToCsv() {
+            const json = JSON.parse(document.getElementById('data-input').value);
+            const fields = Object.keys(json[0]);
+            const csv = [fields.join(','), ...json.map(r => fields.map(f => JSON.stringify(r[f])).join(','))].join('\n');
+            document.getElementById('data-input').value = csv;
+        }
+    </script>
+</body>
+
+</html>

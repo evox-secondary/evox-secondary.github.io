@@ -1,0 +1,62 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #fce4ec 0%, #ffffff 50%, #e1f5fe 100%);
+    --glass: rgba(255, 255, 255, 0.4);
+    --border: rgba(255, 255, 255, 0.6);
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    color: #333;
+}
+
+.glass-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 5%;
+    backdrop-filter: blur(10px);
+    background: var(--glass);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+}
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+.upload-zone {
+    border: 2px dashed #ccc;
+    text-align: center;
+    margin: 2rem 0;
+    transition: 0.3s;
+}
+
+.upload-zone.dragover {
+    border-color: #000;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+canvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    cursor: crosshair;
+}
+
+.btn-primary {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+}
